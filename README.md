@@ -1,6 +1,6 @@
 # lux-meter
 
-A light meter that reads the light level from a VEML7700 sensor and shows it in large digits on a 16x2 LCD screen, with red, yellow and green LEDs showing how bright it is. Programmed in MicroPython on a Raspberry Pi Pico.
+A lux meter that reads the brightness level from a VEML7700 sensor and shows it in large digits on a 16x2 LCD screen, with red, yellow and green LEDs as a visual indicator. Programmed in MicroPython on a Raspberry Pi Pico.
 
 ## How to run
 
@@ -12,14 +12,11 @@ A light meter that reads the light level from a VEML7700 sensor and shows it in 
    ```
 4. `main.py` runs automatically on boot and updates the reading once every second.
 
-> [!NOTE]
-> The folder must be called `Libraries` (capital L) and sit next to `main.py`, because the code imports from `Libraries.pico_i2c_lcd`, `Libraries.lcd_api` and `Libraries.veml7700`.
-
 ### Files
 
 | File | What it is |
 | --- | --- |
-| `main.py` | Everything that runs on the Pico: reads the sensor, draws the big digits and controls the LEDs |
+| `main.py` | Everything that runs on the Pico: reads the sensor, draws the big digits and controls the LEDs. |
 | `Libraries/lcd_api.py` | Commands for HD44780 character LCDs (clear, move cursor, custom characters, etc.) |
 | `Libraries/pico_i2c_lcd.py` | Sends those commands to the LCD through its PCF8574 I2C backpack |
 | `Libraries/veml7700.py` | Driver for the VEML7700 light sensor |
@@ -28,9 +25,9 @@ A light meter that reads the light level from a VEML7700 sensor and shows it in 
 
 | LED | Light level |
 | --- | --- |
-| Red | Below 150 lux |
-| Yellow | 150 to 299 lux |
-| Green | 300 lux or more |
+| Red | < 150 lux |
+| Yellow | 150 - 299 lux |
+| Green | 300 > lux |
 
 ## Equipment
 - Raspberry Pi Pico
@@ -84,7 +81,7 @@ The raw reading from the sensor goes through Vishay's correction formula for the
 Picture 1: Front view of the project. The reading is above 300 lux, so the green LED is on.
 
 ![Top view showing x10](images/top-view-x10.jpg)
-Picture 2: Top view in bright light. The screen shows `156` with `x10`, meaning about 1560 lux.
+Picture 2: Top view in bright light. The screen shows `156` with `x10`, meaning ~ 1560 lux.
 
 ![Low light](images/low-light-red.jpg)
 Picture 3: In low light the screen shows 77 lux and the red LED is on.
