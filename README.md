@@ -6,10 +6,7 @@ A lux meter that reads the brightness level from a VEML7700 sensor and shows it 
 
 1. Flash MicroPython onto the Pico.
 2. Set the circuit up physically, making sure the right pins are correctly placed (see the pin layout below).
-3. Copy `main.py` and the `Libraries` folder onto the Pico and restart it, e.g. with `mpremote`:
-   ```
-   mpremote cp -r main.py Libraries : + reset
-   ```
+3. Copy `main.py` and the `Libraries` folder onto the Pico.
 4. `main.py` runs automatically on boot and updates the reading once every second.
 
 ### Files
@@ -37,7 +34,7 @@ A lux meter that reads the brightness level from a VEML7700 sensor and shows it 
 > [!NOTE]
 > The code expects the backpack at I2C address `0x27`. Some backpacks use `0x3F` instead. If the screen lights up but stays blank, change the address in `main.py`.
 - Adafruit VEML7700 lux sensor
-- Red, yellow and green LEDs, each with a resistor
+- Red, yellow and green LEDs, each with a resistor (220 to 1k)
 - Breadboard and pin-to-pin wires
 
 ## Pin Layout
@@ -62,18 +59,18 @@ A lux meter that reads the brightness level from a VEML7700 sensor and shows it 
 | Yellow | GP19, physical pin 25 |
 | Green | GP20, physical pin 26 |
 
-Each LED goes from its GP pin, through a resistor, to the GND rail.
+Each LED goes from its GP pin, through a resistor , to the GND rail.
 
 > [!NOTE]
 > GP numbers are different to the physical pin numbers. The LCD and the light sensor are on separate I2C buses: the LCD uses the Pico's hardware I2C0, and the sensor uses software I2C on GP26 and GP27.
 
 ## How the big digits work
 
-Each character box on the LCD is 5 pixels wide and 8 pixels tall. The code makes three custom characters: a bar at the top, a bar at the bottom, and bars at both. Together with a fully filled box and a blank space, these build each digit from a block 3 boxes wide and 2 boxes tall (both rows of the screen).
+Each character box on the LCD is 8 tall and 5 wide. There are 3 custom characters: a 'bar' at the top, a 'bar' at the bottom, and 'bars' at both. Together with a fully filled box and a blank box, these boxes construct each digit from a block 3 wide and 2 tall.
 
-With a gap between digits, only 3 big digits fit next to the "lux" label. Readings above 999 are divided by 10 until they fit, and a label such as `x10` or `x100` appears in the top-right corner. For example, 1560 lux shows as `156` with `x10`.
+Readings above 999 are divided by 10 until they fit, and a label such as `x10` or `x100` appears in the top-right corner. E.g., 1560 lux shows as `156` with `x10`.
 
-The raw reading from the sensor goes through Vishay's correction formula for the VEML7700, which makes bright readings more accurate.
+We also utilise a 4th degree polynomial correction formula for the VEML7700, which makes bright readings more accurate.
 
 ## Photographs
 
