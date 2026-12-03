@@ -50,8 +50,8 @@ A lux meter that reads the brightness level from a VEML7700 sensor and shows it 
 | --- | --- |
 | VIN | 5V rail |
 | GND | GND rail |
-| SDA | GP26, physical pin 31 |
-| SCL | GP27, physical pin 32 |
+| SDA | GP0 (shared with the LCD's SDA) |
+| SCL | GP1 (shared with the LCD's SCL) |
 
 | LED | Pico |
 | --- | --- |
@@ -62,7 +62,7 @@ A lux meter that reads the brightness level from a VEML7700 sensor and shows it 
 Each LED goes from its GP pin, through a resistor , to the GND rail.
 
 > [!NOTE]
-> GP numbers are different to the physical pin numbers. The LCD and the light sensor are on separate I2C buses: the LCD uses the Pico's hardware I2C0, and the sensor uses software I2C on GP26 and GP27.
+> GP numbers are different to the physical pin numbers. The LCD and the light sensor share one I2C bus (the Pico's hardware I2C0 on GP0 and GP1). They don't clash because they have different addresses: `0x27` for the LCD and `0x10` for the sensor. Wire SDA to SDA and SCL to SCL; if they are swapped, neither device will respond.
 
 ## How the big digits work
 

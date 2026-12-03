@@ -8,13 +8,9 @@ red = Pin(18, Pin.OUT)
 yellow = Pin(19, Pin.OUT)
 green = Pin(20, Pin.OUT)
 
-i2c1 = I2C(0, sda=Pin(0), scl=Pin(1), freq=400000)  # LCD Screen
-i2c2 = SoftI2C(
-    sda=Pin(26, pull=Pin.PULL_UP), scl=Pin(27, pull=Pin.PULL_UP), freq=100000
-)  # Light Sensor
-
-lcd = I2cLcd(i2c1, 0x27, 2, 16)
-light_sensor = VEML7700(i2c=i2c2, it=100, gain=1 / 4)
+i2c = I2C(0, sda=Pin(0), scl=Pin(1), freq=400000)  # Combined I2C bus
+lcd = I2cLcd(i2c, 0x27, 2, 16)
+light_sensor = VEML7700(i2c=i2c, it=100, gain=1 / 4)
 
 # Each LCD box is made of 8 rows by 5 columns
 ON = 0b11111
